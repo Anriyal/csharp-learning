@@ -52,7 +52,25 @@ public class Contacts_BookV2
                     break;
 
                 case "4":
-                    contactBook.RemoveContact();
+                    if (contactBook.Count() == 0)
+                    {
+                        Console.WriteLine("Contact list is empty.");
+                    }
+                    else
+                    {
+                        contactBook.ShowContacts();
+                        Console.WriteLine("Type the name of the contact you wish to delete.");
+                        name = Console.ReadLine();
+                        if (contactBook.Remove(name))
+                        {
+                            Console.WriteLine("Contact removed successfully.");
+                        }
+                        else
+                        {
+                            Console.WriteLine("Contact does not exist.");
+                        }
+
+                    }
                     break;
 
                 case "exit":
@@ -98,7 +116,7 @@ public class ContactBook
         }
         else
         {
-           return "";
+            return "";
         }
     }
     public void ShowContacts()
@@ -116,25 +134,18 @@ public class ContactBook
         }
     }
 
-    public void RemoveContact()
+    public bool Remove(string name)
     {
-        if (contacts.Count == 0)
+
+        if (contacts.Remove(name))
         {
-            Console.WriteLine("Contact list is empty");
+            return true;
         }
         else
         {
-            ShowContacts();
-            Console.WriteLine("Input the contact you wish to delete");
-            string contactRemove = Console.ReadLine();
-            if (contacts.Remove(contactRemove))
-            {
-                Console.WriteLine("Contact has been removed successfully");
-            }
-            else
-            {
-                Console.WriteLine("Contact does not exist");
-            }
+            return false;
         }
     }
+
+    public int Count() => contacts.Count;
 }
