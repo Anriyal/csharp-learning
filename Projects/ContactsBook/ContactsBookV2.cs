@@ -12,7 +12,7 @@ public class Contacts_BookV2
 
         do
         {
-            Console.WriteLine("Please input your choice:\n\n 1 = Add Contact, 2 = find contact, 3 = Show contacts, 4 = Remove Contact\n\nOr type exit to end.");
+            Console.WriteLine("Please input your choice:\n\n 1 = Add Contact, 2 = find Contact, 3 = Show Contacts, 4 = Remove Contact, 5 = Update Contact\n\nOr type exit to end.");
 
             choice = Console.ReadLine().ToLower();
 
@@ -71,6 +71,31 @@ public class Contacts_BookV2
                         }
 
                     }
+                    break;
+
+                case "5":
+                    if (contactBook.Count() == 0)
+                    {
+                        Console.WriteLine("Contact list is empty.");
+                    }
+                    else
+                    {
+                        contactBook.ShowContacts();
+                        Console.WriteLine("Pick a contact to update.");
+                        name = Console.ReadLine();
+                        Console.WriteLine("Input the updated number");
+                        string newNumber = Console.ReadLine();
+                        
+                        if(contactBook.Update(name, newNumber))
+                        {
+                            Console.WriteLine("Contact has been updated successfully");
+                        }
+                        else
+                        {
+                             Console.WriteLine("Contact not found.");
+                        }
+                    }
+
                     break;
 
                 case "exit":
@@ -148,4 +173,17 @@ public class ContactBook
     }
 
     public int Count() => contacts.Count;
+
+    public bool Update(string name, string newNumber)
+    {
+        if (contacts.ContainsKey(name))
+        {
+            contacts[name] = newNumber;
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+    }
 }
